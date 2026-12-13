@@ -92,6 +92,9 @@ public class DoubleChestGameTests implements FabricGameTest {
 			}
 			LOG.info("[EW-GAMETEST] cofre doble (límite {}): {} huecos, máx {}, piedra {} -> {} -> {}, hierro {}, guardado {}", limit, inv.size(),
 					inv.getMaxCountPerStack(), start, mid, end, iron, saved);
+			if (inv.getMaxCountPerStack() != StackLimit.inventory(99)) {
+				throw new GameTestException("En el cofre doble no cabe lo de la configuración: " + inv.getMaxCountPerStack());
+			}
 			if (start != mid || mid != end || iron != 10) {
 				throw new GameTestException("En el cofre doble se pierde o se duplica: " + start + " -> " + mid + " -> " + end + ", hierro " + iron);
 			}
@@ -101,6 +104,22 @@ public class DoubleChestGameTests implements FabricGameTest {
 		} finally {
 			StackLimit.changed(before);
 		}
+	}
+
+	/**
+	 * Todos los cambios del mod a las clases de Minecraft se aplican bien (fase 125): obliga a cargar todas las clases que
+	 * tocan. Un cambio que no se puede aplicar no falla al arrancar, sino la primera vez que se usa esa clase (como pasó
+	 * con los cofres dobles: el juego se caía al abrir uno).
+	 */
+	@GameTest(templateName = EMPTY_STRUCTURE, batchId = "mixin_audit")
+	public void allMixinsApply(TestContext ctx) {
+		try {
+			org.spongepowered.asm.mixin.MixinEnvironment.getCurrentEnvironment().audit();
+		} catch (Throwable t) {
+			throw new GameTestException("Algún cambio del mod no se aplica: " + t);
+		}
+		LOG.info("[EW-GAMETEST] mixins: todos aplicados");
+		ctx.complete();
 	}
 
 	@GameTest(templateName = EMPTY_STRUCTURE, batchId = "double_chest")

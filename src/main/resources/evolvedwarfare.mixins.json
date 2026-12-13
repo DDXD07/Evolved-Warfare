@@ -41,7 +41,6 @@
 		"SimpleInventoryLimitMixin",
 		"StorageMinecartLimitMixin",
 		"LockableContainerLimitMixin",
-		"DoubleInventoryLimitMixin",
 		"PlayerScreenHandlerBackpackMixin",
 		"SlotLockMixin",
 		"PlayerInventoryBackpackMixin",
