@@ -3054,6 +3054,18 @@ las habilidades (que tienen la suya).
   **túnel sigue siendo de 6 x 6**. Para no meter el aro en la roca, se para un poco antes del final de la vía.
 - Los vagones que lleve detrás se enganchan a su nueva longitud.
 
+## Fase 125 — Arreglo: los cofres dobles tiraban el juego
+
+- **Abrir o usar un cofre doble tiraba el juego** (en un servidor, el servidor entero; lo avisaron en CurseForge). Un
+  cambio del mod a la clase de Minecraft de los inventarios dobles no se podía aplicar, y como esa clase solo se carga la
+  primera vez que alguien usa un cofre doble, el error saltaba entonces y no al arrancar.
+- Ese cambio **sobraba**: el cofre doble ya pregunta a su mitad cuánto cabe en un hueco, y eso ya lo cambia el mod
+  (99, o lo que diga la opción "stackLimit"). Se ha quitado.
+- Pruebas nuevas: un **cofre doble** puesto como lo pone un jugador (se junta, tiene 54 huecos, cabe lo de la
+  configuración, mayúsculas + clic en los dos sentidos sin perder ni duplicar nada, y se guarda y se carga igual; con 64
+  y con 500 por hueco), y otra que **obliga a aplicar todos los cambios del mod** a las clases de Minecraft, para que un
+  fallo así salga en las pruebas y no en la partida de alguien.
+
 ## Herramientas (`tools/`)
 Las estructuras se generan con scripts de Python (no hace falta tocarlos para jugar):
 - `ew_structures.py` — diseña cada edificio bloque a bloque (tres estilos de ciudad, campamentos, asentamientos,
