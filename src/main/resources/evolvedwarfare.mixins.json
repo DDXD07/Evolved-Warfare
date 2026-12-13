@@ -31,6 +31,7 @@
 		"ServerPlayNetworkHandlerTrainMixin",
 		"ProjectileUtilTrainMixin",
 		"ScreenHandlerInvoker",
+		"SlotPositionAccessor",
 		"ItemEntityPickupMixin",
 		"LivingEntityJumpingAccessor",
 		"ItemEntityPhysicsMixin",

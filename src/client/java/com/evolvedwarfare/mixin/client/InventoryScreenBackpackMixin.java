@@ -47,6 +47,7 @@ public abstract class InventoryScreenBackpackMixin extends AbstractInventoryScre
 
 	@Inject(method = "init", at = @At("HEAD"))
 	private void evolvedwarfare$size(CallbackInfo ci) {
+		com.evolvedwarfare.backpack.BackpackSlots.placeHotbar(handler, evolvedwarfare$limited());
 		if (evolvedwarfare$limited()) {
 			backgroundHeight = evolvedwarfare$height();
 		}
@@ -54,6 +55,7 @@ public abstract class InventoryScreenBackpackMixin extends AbstractInventoryScre
 
 	@Inject(method = "render", at = @At("HEAD"))
 	private void evolvedwarfare$resize(DrawContext context, int mx, int my, float delta, CallbackInfo ci) {
+		com.evolvedwarfare.backpack.BackpackSlots.placeHotbar(handler, evolvedwarfare$limited());
 		if (evolvedwarfare$limited()) {
 			int h = evolvedwarfare$height();
 			if (h != backgroundHeight) {

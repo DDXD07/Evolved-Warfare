@@ -10,6 +10,22 @@ public final class BackpackSlots {
 	private BackpackSlots() {
 	}
 
+	/**
+	 * Pone los huecos de la barra de la pantalla del inventario donde tocan: centrados encima de la mochila con los 5 huecos,
+	 * o abajo del todo, como en vanilla, con el inventario completo.
+	 */
+	public static void placeHotbar(net.minecraft.screen.ScreenHandler handler, boolean limited) {
+		for (int i = 0; i < Backpacks.HOTBAR; i++) {
+			int id = 36 + i;
+			if (id >= handler.slots.size() || !(handler.slots.get(id) instanceof Role slot)) {
+				continue;
+			}
+			var acc = (com.evolvedwarfare.mixin.SlotPositionAccessor) slot;
+			acc.evolvedwarfare$setX(limited ? 35 + i * 18 : 8 + i * 18);
+			acc.evolvedwarfare$setY(limited ? Backpacks.HOTBAR_Y : 142);
+		}
+	}
+
 	/** Un hueco de la barra con su papel en la carga (icono de hueco vacío: espada, pico, hacha). */
 	public static class Role extends Slot {
 		public Role(Inventory inventory, int index, int x, int y) {
@@ -18,6 +34,10 @@ public final class BackpackSlots {
 
 		@Override
 		public com.mojang.datafixers.util.Pair<net.minecraft.util.Identifier, net.minecraft.util.Identifier> getBackgroundSprite() {
+			// con el inventario completo (o en creativo) no hay carga: sin siluetas
+			if (inventory instanceof net.minecraft.entity.player.PlayerInventory pi && !Backpacks.limited(pi.player)) {
+				return null;
+			}
 			var icon = Loadout.emptyIcon(getIndex());
 			return icon == null ? null : com.mojang.datafixers.util.Pair.of(net.minecraft.screen.PlayerScreenHandler.BLOCK_ATLAS_TEXTURE, icon);
 		}

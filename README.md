@@ -3097,6 +3097,17 @@ Lo pidieron en CurseForge: una opción para jugar con el inventario de siempre.
 - Prueba nueva (`FullInventoryGameTests`, en su propio lote porque la opción vale para todos): con la opción caben 12
   montones y una manzana en el hueco 20; al quitarla, salen de los huecos cerrados.
 
+## Fase 128 — Arreglo: la barra con el inventario completo
+
+- Con la opción **Inventario completo**, los 6 primeros huecos de la barra seguían en el sitio del inventario de 5
+  (encima de la primera fila, con las siluetas de espada, pico y hacha), montados sobre otros huecos, y abajo solo
+  funcionaban los 3 últimos.
+- Ahora la pantalla del inventario coloca esos huecos según la opción cada vez que se abre o se dibuja: abajo, como en
+  vanilla, con el inventario completo; encima de la mochila con los 5 huecos. Las siluetas solo salen en el modo de 5
+  huecos.
+- `SlotPositionAccessor` (mixin) deja mover un hueco ya creado. La prueba `FullInventoryGameTests` mira también dónde
+  queda la barra y que no tenga siluetas.
+
 ## Herramientas (`tools/`)
 Las estructuras se generan con scripts de Python (no hace falta tocarlos para jugar):
 - `ew_structures.py` — diseña cada edificio bloque a bloque (tres estilos de ciudad, campamentos, asentamientos,
