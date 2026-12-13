@@ -3066,6 +3066,23 @@ las habilidades (que tienen la suya).
   y con 500 por hueco), y otra que **obliga a aplicar todos los cambios del mod** a las clases de Minecraft, para que un
   fallo así salga en las pruebas y no en la partida de alguien.
 
+## Fase 126 — La guía ampliada
+
+La guía (el libro de Evolved Warfare) pasa de 4 a **8 secciones**, con lo nuevo resumido en el mismo estilo: dos páginas
+por sección, tres cosas cortas con su icono.
+
+- **Nivel y engramas** (actualizada): cómo se sube de nivel, los puntos, la tecla K y que sin engrama no se usa el equipo.
+- **Supervivencia**: heridas por partes del cuerpo (tecla H), vendas, férulas y botiquín, el rayo del aguante; la comida
+  que se pudre (⌛, sal, ahumado, nevera), la sed y el frío y el calor.
+- **Peligros**: monstruos más fuertes con los días y la distancia, los élites, las sorpresas al picar, talar o despertarse,
+  y los legendarios y sus escamas.
+- **Atributos e inventario**: 1 punto por nivel, +0,2 corazones por punto de vida (barra con más de 15), los 5 huecos, las
+  mochilas, la carga, y que encantar cuesta más y la reparación es rarísima.
+- **Ingeniería y trenes**: fuentes de fuerza, máquinas y sobrecarga; la locomotora (20 km/h), el carbón activado (30 y
+  50 km/h) y los cabezales de la tuneladora.
+- Las cintas de la derecha son más bajas para que quepan las 8; las teclas **1-8** saltan a cada sección.
+- Los textos de la sección de nivel salen ahora solo de `tools/ew_guide.py` (ya no también de `tools/ew_engrams.py`).
+
 ## Herramientas (`tools/`)
 Las estructuras se generan con scripts de Python (no hace falta tocarlos para jugar):
 - `ew_structures.py` — diseña cada edificio bloque a bloque (tres estilos de ciudad, campamentos, asentamientos,

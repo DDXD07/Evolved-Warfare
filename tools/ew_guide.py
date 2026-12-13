@@ -1,5 +1,5 @@
 """Guía de Evolved Warfare: icono del libro, su modelo, el libro abierto de la pantalla, la receta (libro + papel) y los
-textos de las cuatro secciones (cortos: tres cosas por página).
+textos de las ocho secciones (cortos: tres cosas por página).
 
 Uso: python3 tools/ew_guide.py [raíz del proyecto] [--preview carpeta]
 """
@@ -46,13 +46,42 @@ ES = {
             ("Armas y asedio", ["Armas medievales, cada una con su golpe. En la cabeza hacen más daño.",
                                 "Mosquete: clic derecho apunta, clic izquierdo dispara, R recarga.",
                                 "Catapulta, balista, trebuchet y ariete: súbete y mira al blanco."])),
-    "skills": ("Habilidades",
-               ("Habilidades", ["11 habilidades que suben al usarlas: armas, escudo, armadura, mando…",
-                                "Al subirlas subes de nivel. Cada nivel da 1 punto de ventaja.",
-                                "Tecla K (o la Mesa de investigación): tu árbol."]),
-               ("Ventajas", ["Gasta puntos en ventajas: más daño, críticos, mejores soldados…",
-                             "Las ventajas de forja te dejan fabricar las armas y máquinas del mod.",
+    "skills": ("Nivel y engramas",
+               ("Nivel", ["Sube matando, minando, talando, explorando y fabricando.",
+                          "Cada nivel da puntos de engrama y de atributo. Hasta el 100.",
+                          "Al morir no pierdes nivel. Tecla K: engramas y atributos."]),
+               ("Engramas", ["Casi todo se fabrica con su engrama. Empiezas con 10 puntos.",
+                             "Sin su engrama no puedes usar el equipo que encuentres.",
                              "¿Perdiste esta guía? Libro + papel."])),
+    # fase 126: lo nuevo, resumido
+    "survival": ("Supervivencia",
+                 ("Salud", ["El daño va a cada parte del cuerpo. Tecla H: tus heridas.",
+                            "Vendas para la sangre, férula para los huesos; el botiquín, todo.",
+                            "El rayo azul es el aguante: correr, saltar y golpear lo gastan."]),
+                 ("Comida y clima", ["La comida se pudre (⌛). Salada, ahumada o en nevera dura más.",
+                                     "Bebe: cantimplora o botellas. Sin agua te deshidratas.",
+                                     "Abrígate con frío y busca la sombra con calor."])),
+    "dangers": ("Peligros",
+                ("Monstruos", ["Cuantos más días y más lejos, más fuertes y más listos.",
+                               "Los élites tienen poderes y dan mucha más experiencia.",
+                               "Al picar, talar o despertarte puede salirte algo..."]),
+                ("Legendarios", ["Dragones, gigante de escarcha, serpiente marina y más.",
+                                 "Sus escamas dan las mejores armaduras y espadas.",
+                                 "Son muy duros: ve preparado y acompañado."])),
+    "body": ("Atributos e inventario",
+             ("Atributos", ["Cada nivel da 1 punto: vida, aguante, daño, velocidad...",
+                            "Vida: +0,2 corazones por punto. Con más de 15, una barra.",
+                            "Repártelos en la pestaña Atributos (tecla K)."]),
+             ("Inventario", ["Solo 5 huecos (la barra). Lo demás va en la mochila.",
+                             "Mochila a la espalda: de 10 a 54 huecos. Mucha carga te frena.",
+                             "Encantar cuesta más, y Reparación es rarísima."])),
+    "trains": ("Ingeniería y trenes",
+               ("Ingeniería", ["Molinos, ruedas de agua y manivelas mueven ejes y engranajes.",
+                               "Con ellos van el molino, el aserradero y más máquinas.",
+                               "Si pides más fuerza de la que dan, todo se para."]),
+               ("Trenes", ["Vía grande, locomotora y vagones: 20 km/h con carbón.",
+                           "Carbón activado en la caldera: hasta 30 o 50 km/h.",
+                           "La tuneladora abre túneles; clic con un cabezal lo cambia."])),
 }
 EN = {
     "cities": ("Cities and trade",
@@ -76,13 +105,41 @@ EN = {
             ("Weapons and siege", ["Medieval weapons, each with its own strike. Headshots hurt more.",
                                    "Musket: right-click aims, left-click fires, R reloads.",
                                    "Catapult, ballista, trebuchet and ram: get on and look at the target."])),
-    "skills": ("Skills",
-               ("Skills", ["11 skills that rise as you use them: weapons, shield, armor, command…",
-                           "Leveling them levels you up. Each level gives 1 perk point.",
-                           "Press K (or use the Research Desk): your tree."]),
-               ("Perks", ["Spend points on perks: more damage, crits, better soldiers…",
-                          "Forge perks let you craft the mod's weapons and machines.",
-                          "Lost this guide? Book + paper."])),
+    "skills": ("Level and engrams",
+               ("Level", ["Rises by killing, mining, chopping, exploring and crafting.",
+                          "Each level gives engram and attribute points. Up to 100.",
+                          "You keep your level on death. K key: engrams and attributes."]),
+               ("Engrams", ["Almost everything needs its engram. You start with 10 points.",
+                            "Without its engram you can't use gear you find.",
+                            "Lost this guide? Book + paper."])),
+    "survival": ("Survival",
+                 ("Health", ["Damage hits each body part. H key: your wounds.",
+                             "Bandages stop bleeding, splints fix bones; medkits, everything.",
+                             "The blue bolt is stamina: running, jumping and hitting use it."]),
+                 ("Food and climate", ["Food rots (⌛). Salted, smoked or iceboxed lasts longer.",
+                                       "Drink: canteen or bottles. Without water you dehydrate.",
+                                       "Wrap up in the cold, find shade in the heat."])),
+    "dangers": ("Dangers",
+                ("Monsters", ["The more days and the farther, the stronger and smarter.",
+                              "Elites have powers and give much more experience.",
+                              "Mining, chopping or waking up may bring a surprise..."]),
+                ("Legendaries", ["Dragons, a frost giant, a sea serpent and more.",
+                                 "Their scales make the best armor and swords.",
+                                 "They are very tough: go prepared and with friends."])),
+    "body": ("Attributes and inventory",
+             ("Attributes", ["Each level gives 1 point: health, stamina, damage, speed...",
+                             "Health: +0.2 hearts per point. Over 15, a health bar.",
+                             "Spend them on the Attributes tab (K key)."]),
+             ("Inventory", ["Only 5 slots (the hotbar). The rest goes in your backpack.",
+                            "Backpack on your back: 10 to 54 slots. Heavy loads slow you.",
+                            "Enchanting costs more, and Mending is very rare."])),
+    "trains": ("Engineering and trains",
+               ("Engineering", ["Windmills, water wheels and cranks turn shafts and gears.",
+                                "They run the millstone, the sawmill and more machines.",
+                                "Ask for more power than they give and it all stops."]),
+               ("Trains", ["Big track, locomotive and cars: 20 km/h on coal.",
+                           "Activated carbon in the firebox: up to 30 or 50 km/h.",
+                           "The borer digs tunnels; right-click a drill head to swap it."])),
 }
 OTHER = {
     "item.evolvedwarfare.guide_book": ("Guía de Evolved Warfare", "Evolved Warfare Guide"),
@@ -247,7 +304,8 @@ def write_json(path, obj):
         f.write("\n")
 
 
-COLORS = {"cities": (201, 162, 39), "people": (63, 143, 63), "war": (168, 50, 50), "skills": (106, 63, 176)}
+COLORS = {"cities": (201, 162, 39), "people": (63, 143, 63), "war": (168, 50, 50), "skills": (106, 63, 176),
+          "survival": (190, 60, 70), "dangers": (70, 70, 80), "body": (60, 150, 190), "trains": (120, 84, 50)}
 
 
 def preview(out):
@@ -266,7 +324,7 @@ def preview(out):
         for i, other in enumerate(ES):
             col = COLORS[other] if i == index else tuple(int(c * 0.72) for c in COLORS[other])
             w = 30 if i == index else 26
-            dr.rectangle([(BOOK_W - 6) * k, (18 + i * 28) * k, (BOOK_W - 6 + w) * k, (18 + i * 28 + 22) * k], fill=col)
+            dr.rectangle([(BOOK_W - 6) * k, (18 + i * 21) * k, (BOOK_W - 6 + w) * k, (18 + i * 21 + 18) * k], fill=col)
         im.paste(book().convert("RGB").resize((BOOK_W * k, BOOK_H * k), Image.NEAREST), (0, 0))
         col = tuple(int(c * 0.8) for c in COLORS[sid])
         for x0, (title, lines) in ((18, left), (156, right)):
@@ -281,10 +339,11 @@ def preview(out):
                 for r, row in enumerate(rows):
                     dr.text(((x0 + 20) * k, (y + r * LINE + (4 if len(rows) == 1 else 0)) * k), row, fill=(59, 42, 26), font=font)
                 y += h + GAP
-        dr.text(((156 + 60) * k, (BOOK_H - 22) * k), f"{index + 1} / 4", fill=(138, 117, 86), font=font, anchor="mt")
+        dr.text(((156 + 60) * k, (BOOK_H - 22) * k), f"{index + 1} / {len(ES)}", fill=(138, 117, 86), font=font, anchor="mt")
         frames.append(im)
     w, h = frames[0].size
-    sheet = Image.new("RGB", (w * 2 + 12, h * 2 + 12), (30, 30, 34))
+    rows = (len(frames) + 1) // 2
+    sheet = Image.new("RGB", (w * 2 + 12, h * rows + 12 * (rows - 1)), (30, 30, 34))
     for i, f in enumerate(frames):
         sheet.paste(f, ((i % 2) * (w + 12), (i // 2) * (h + 12)))
     sheet.save(os.path.join(out, "guide_sections.png"))

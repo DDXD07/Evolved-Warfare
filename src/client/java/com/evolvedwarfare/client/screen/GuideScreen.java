@@ -15,6 +15,7 @@ import net.minecraft.client.sound.PositionedSoundInstance;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
+import net.minecraft.registry.Registries;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.OrderedText;
 import net.minecraft.text.Text;
@@ -22,9 +23,9 @@ import net.minecraft.util.Identifier;
 import org.lwjgl.glfw.GLFW;
 
 /**
- * La guía de Evolved Warfare: un libro abierto con cuatro cintas a la derecha, una por sección (ciudades y comercio, tu
- * gente, guerra y habilidades). Cada sección son dos páginas con tres cosas cortas, cada una con su icono. Se cambia de
- * sección con las cintas, las flechas de abajo, las del teclado o 1-4.
+ * La guía de Evolved Warfare: un libro abierto con ocho cintas a la derecha, una por sección (ciudades y comercio, tu
+ * gente, guerra, nivel y engramas, supervivencia, peligros, atributos e inventario, ingeniería y trenes). Cada sección son dos páginas con tres cosas cortas, cada una con su icono. Se cambia de
+ * sección con las cintas, las flechas de abajo, las del teclado o 1-8.
  */
 public class GuideScreen extends Screen {
 	private static final Identifier TEXTURE = EvolvedWarfare.id("textures/gui/guide.png");
@@ -35,7 +36,7 @@ public class GuideScreen extends Screen {
 	private static final int RIGHT_X = 156;
 	private static final int TOP = 16;
 	private static final int TAB_W = 26;
-	private static final int TAB_H = 22;
+	private static final int TAB_H = 18;
 	private static final int ENTRIES = 3;
 	/** Alto de una línea, hueco entre cosas y lo que hay para las tres (lo mismo que comprueba tools/ew_guide.py). */
 	private static final int LINE = 9;
@@ -64,7 +65,27 @@ public class GuideScreen extends Screen {
 					() -> new ItemStack(ModItems.weapon(WeaponType.LONGSWORD, "iron")), () -> new ItemStack(Items.EXPERIENCE_BOTTLE),
 					() -> new ItemStack(ModBlocks.RESEARCH_DESK),
 					() -> new ItemStack(Items.NETHER_STAR), () -> new ItemStack(Items.CRAFTING_TABLE),
-					() -> new ItemStack(ModItems.GUIDE_BOOK))));
+					() -> new ItemStack(ModItems.GUIDE_BOOK))),
+			// fase 126: lo nuevo, resumido
+			new Section("survival", 0xBE3C46, () -> ew("medkit"), List.of(
+					() -> ew("bandage"), () -> ew("splint"), () -> ew("medkit"),
+					() -> ew("salt"), () -> ew("canteen"), () -> ew("icebox"))),
+			new Section("dangers", 0x464650, () -> new ItemStack(Items.ZOMBIE_HEAD), List.of(
+					() -> new ItemStack(Items.ZOMBIE_HEAD), () -> new ItemStack(Items.WITHER_SKELETON_SKULL),
+					() -> new ItemStack(Items.IRON_ORE),
+					() -> new ItemStack(Items.DRAGON_HEAD), () -> ew("fire_dragon_scale_chestplate"),
+					() -> new ItemStack(Items.TOTEM_OF_UNDYING))),
+			new Section("body", 0x3C96BE, () -> new ItemStack(Items.GOLDEN_APPLE), List.of(
+					() -> new ItemStack(Items.GOLDEN_APPLE), () -> new ItemStack(Items.SUGAR), () -> new ItemStack(Items.IRON_SWORD),
+					() -> ew("backpack_basic"), () -> new ItemStack(Items.CHEST), () -> new ItemStack(Items.ENCHANTED_BOOK))),
+			new Section("trains", 0x785432, () -> ew("steam_locomotive"), List.of(
+					() -> ew("windmill_medium"), () -> ew("gearbox"), () -> ew("millstone"),
+					() -> ew("steam_locomotive"), () -> ew("activated_carbon_crate"), () -> ew("borer_head_steel"))));
+
+	/** Un objeto del mod por su id (aire si no existe, para que la guía nunca falle). */
+	private static ItemStack ew(String id) {
+		return new ItemStack(Registries.ITEM.get(EvolvedWarfare.id(id)));
+	}
 
 	private static int lastSection;
 	private int section;
@@ -124,7 +145,7 @@ public class GuideScreen extends Screen {
 		for (int i = 0; i < SECTIONS.size(); i++) {
 			Section s = SECTIONS.get(i);
 			int tx = left + BOOK_W - 6;
-			int ty = top + 18 + i * (TAB_H + 6);
+			int ty = top + 18 + i * (TAB_H + 3);
 			int out = i == section ? TAB_W + 4 : TAB_W;
 			int color = i == section ? s.color() : darker(s.color(), 0.72F);
 			context.fill(tx, ty, tx + out, ty + TAB_H, 0xFF000000 | darker(s.color(), 0.45F));
@@ -140,8 +161,8 @@ public class GuideScreen extends Screen {
 		Section s = SECTIONS.get(section);
 		for (int i = 0; i < SECTIONS.size(); i++) {
 			int tx = left + BOOK_W - 6;
-			int ty = top + 18 + i * (TAB_H + 6);
-			context.drawItem(SECTIONS.get(i).tab().get(), tx + (i == section ? 10 : 7), ty + 3);
+			int ty = top + 18 + i * (TAB_H + 3);
+			context.drawItem(SECTIONS.get(i).tab().get(), tx + (i == section ? 10 : 7), ty + 1);
 		}
 		String base = "guide.evolvedwarfare." + s.id() + ".";
 		// las dos páginas, y abajo a la derecha el número de sección
@@ -201,7 +222,7 @@ public class GuideScreen extends Screen {
 
 	private boolean overTab(int i, double mouseX, double mouseY) {
 		int tx = left + BOOK_W - 6;
-		int ty = top + 18 + i * (TAB_H + 6);
+		int ty = top + 18 + i * (TAB_H + 3);
 		return mouseX >= tx + 4 && mouseX < tx + TAB_W + 4 && mouseY >= ty && mouseY < ty + TAB_H;
 	}
 

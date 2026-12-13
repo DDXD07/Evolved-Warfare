@@ -456,18 +456,6 @@ CATEGORIES = collections.OrderedDict([
 ])
 
 TEXTS = {
-    "guide.evolvedwarfare.skills.name": ("Nivel y engramas", "Level and engrams"),
-    "guide.evolvedwarfare.skills.left.title": ("Nivel de superviviente", "Survivor level"),
-    "guide.evolvedwarfare.skills.left.1": ("Sube matando, minando, talando, explorando, fabricando cosas nuevas y con las habilidades.",
-                                           "Earned by killing, mining, chopping, exploring, crafting new things and with skills."),
-    "guide.evolvedwarfare.skills.left.2": ("Cada nivel da puntos de engrama (y de atributo). Hasta el 100; al morir no se pierde.",
-                                           "Each level gives engram (and attribute) points. Up to 100; never lost on death."),
-    "guide.evolvedwarfare.skills.left.3": ("Tecla K (o la Mesa de investigación): tus engramas.", "K key (or the Research desk): your engrams."),
-    "guide.evolvedwarfare.skills.right.title": ("Engramas", "Engrams"),
-    "guide.evolvedwarfare.skills.right.1": ("Casi todo se fabrica solo con su engrama. Libres: mesa, horno, tablones, palos y antorchas.",
-                                            "Almost everything needs its engram. Free: table, furnace, planks, sticks and torches."),
-    "guide.evolvedwarfare.skills.right.2": ("Sin el engrama tampoco puedes usar el equipo que encuentres (bloques y comida, sí).",
-                                            "Without it you can't use gear you find either (blocks and food are fine)."),
     "key.evolvedwarfare.skills": ("Engramas", "Engrams"),
     "key.evolvedwarfare.engrams": ("Engramas", "Engrams"),
     "screen.evolvedwarfare.engrams.title": ("Engramas", "Engrams"),
