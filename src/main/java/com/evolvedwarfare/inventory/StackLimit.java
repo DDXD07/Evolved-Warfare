@@ -15,20 +15,22 @@ import net.minecraft.server.network.ServerPlayerEntity;
 /**
  * Lo que cabe en un hueco (opción "stackLimit" de la configuración): 64 como siempre, o 100, 500, 1000 o 5000 para todo lo
  * que se apila (lo que no se apila, como herramientas y armaduras, sigue de uno en uno). El servidor manda el valor a cada
- * jugador al entrar y cuando cambia, para que su juego cuente igual.
+ * jugador al entrar y cuando cambia, para que su juego cuente igual. Con el valor va también la opción "fullInventory"
+ * (inventario completo en vez de 5 huecos), que también manda el servidor.
  */
 public final class StackLimit {
 	public static final int STANDARD = 64;
 	private static volatile int value = STANDARD;
+	private static volatile boolean full;
 	private static MinecraftServer server;
 
 	private StackLimit() {
 	}
 
-	public record StackLimitPayload(int limit) implements CustomPayload {
+	public record StackLimitPayload(int limit, boolean full) implements CustomPayload {
 		public static final Id<StackLimitPayload> ID = new Id<>(EvolvedWarfare.id("stack_limit"));
 		public static final PacketCodec<RegistryByteBuf, StackLimitPayload> CODEC = PacketCodec.tuple(PacketCodecs.VAR_INT, StackLimitPayload::limit,
-				StackLimitPayload::new);
+				PacketCodecs.BOOL, StackLimitPayload::full, StackLimitPayload::new);
 
 		@Override
 		public Id<? extends CustomPayload> getId() {
@@ -41,6 +43,7 @@ public final class StackLimit {
 		ServerLifecycleEvents.SERVER_STARTED.register(s -> {
 			server = s;
 			value = Math.max(STANDARD, com.evolvedwarfare.config.EwConfig.get().stackLimit);
+			full = com.evolvedwarfare.config.EwConfig.get().fullInventory;
 		});
 		ServerLifecycleEvents.SERVER_STOPPED.register(s -> server = null);
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, s) -> send(handler.player));
@@ -51,14 +54,25 @@ public final class StackLimit {
 		return value;
 	}
 
+	/** ¿Inventario completo (36 huecos) en vez de los 5 y la mochila? Lo decide el servidor. */
+	public static boolean fullInventory() {
+		return full;
+	}
+
 	/** Lo pone el cliente al recibirlo del servidor. */
 	public static void setFromServer(int limit) {
 		value = Math.max(STANDARD, limit);
 	}
 
+	public static void setFromServer(int limit, boolean fullInventory) {
+		value = Math.max(STANDARD, limit);
+		full = fullInventory;
+	}
+
 	/** Ha cambiado la configuración. */
 	public static void changed(int limit) {
 		value = Math.max(STANDARD, limit);
+		full = com.evolvedwarfare.config.EwConfig.get().fullInventory;
 		MinecraftServer s = server;
 		if (s != null) {
 			s.execute(() -> s.getPlayerManager().getPlayerList().forEach(StackLimit::send));
@@ -67,7 +81,7 @@ public final class StackLimit {
 
 	private static void send(ServerPlayerEntity player) {
 		if (ServerPlayNetworking.canSend(player, StackLimitPayload.ID)) {
-			ServerPlayNetworking.send(player, new StackLimitPayload(value));
+			ServerPlayNetworking.send(player, new StackLimitPayload(value, full));
 		}
 	}
 

@@ -3083,6 +3083,20 @@ por sección, tres cosas cortas con su icono.
 - Las cintas de la derecha son más bajas para que quepan las 8; las teclas **1-8** saltan a cada sección.
 - Los textos de la sección de nivel salen ahora solo de `tools/ew_guide.py` (ya no también de `tools/ew_engrams.py`).
 
+## Fase 127 — Opción: inventario completo
+
+Lo pidieron en CurseForge: una opción para jugar con el inventario de siempre.
+
+- **Inventario completo** (configuración → Inventario, apagada por defecto): en supervivencia y aventura, los **36 huecos**
+  de siempre en vez de los 5 de la barra y la mochila.
+- La **mochila sigue sirviendo** como espacio extra: se pone con clic derecho y se abre con la **B** (o se deja en el
+  suelo). No hay carga pesada ni armas a la vista en la espalda.
+- Si se vuelve a apagar, lo que haya en los huecos cerrados va a la mochila o, si no cabe, al suelo (no se pierde nada).
+- En un servidor **manda el servidor**: la opción va al jugador con el límite por hueco, al entrar y cuando cambia.
+- La guía lo menciona en la página del inventario.
+- Prueba nueva (`FullInventoryGameTests`, en su propio lote porque la opción vale para todos): con la opción caben 12
+  montones y una manzana en el hueco 20; al quitarla, salen de los huecos cerrados.
+
 ## Herramientas (`tools/`)
 Las estructuras se generan con scripts de Python (no hace falta tocarlos para jugar):
 - `ew_structures.py` — diseña cada edificio bloque a bloque (tres estilos de ciudad, campamentos, asentamientos,

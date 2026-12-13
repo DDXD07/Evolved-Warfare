@@ -123,9 +123,12 @@ public final class Backpacks {
 
 	// ------------------------------------------------------------------ quién va limitado y qué lleva
 
-	/** ¿Va con el inventario de 5 (supervivencia o aventura)? En creativo y espectador, como siempre. */
+	/**
+	 * ¿Va con el inventario de 5 (supervivencia o aventura)? En creativo y espectador, como siempre; y con la opción
+	 * "Inventario completo", nadie (36 huecos como en vanilla, y la mochila se abre con la tecla B).
+	 */
 	public static boolean limited(PlayerEntity player) {
-		if (player.isSpectator()) {
+		if (player.isSpectator() || com.evolvedwarfare.inventory.StackLimit.fullInventory()) {
 			return false;
 		}
 		if (player instanceof ServerPlayerEntity sp) {

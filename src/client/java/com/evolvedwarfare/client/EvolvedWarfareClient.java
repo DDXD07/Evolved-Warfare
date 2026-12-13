@@ -51,10 +51,11 @@ public class EvolvedWarfareClient implements ClientModInitializer {
 		});
 		net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(
 				com.evolvedwarfare.inventory.StackLimit.StackLimitPayload.ID,
-				(payload, context) -> com.evolvedwarfare.inventory.StackLimit.setFromServer(payload.limit()));
+				(payload, context) -> com.evolvedwarfare.inventory.StackLimit.setFromServer(payload.limit(), payload.full()));
 		// al salir de un servidor, vuelve a lo de la configuración propia
 		net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT.register((handler, client) ->
-				com.evolvedwarfare.inventory.StackLimit.setFromServer(com.evolvedwarfare.config.EwConfig.get().stackLimit));
+				com.evolvedwarfare.inventory.StackLimit.setFromServer(com.evolvedwarfare.config.EwConfig.get().stackLimit,
+						com.evolvedwarfare.config.EwConfig.get().fullInventory));
 		EntityRendererRegistry.register(ModEntities.RECRUIT, c -> new RecruitRenderer<>(c, "recruit", 14));
 		EntityRendererRegistry.register(ModEntities.SOLDIER, c -> new RecruitRenderer<>(c, "soldier", 12));
 		EntityRendererRegistry.register(ModEntities.CITY_GUARD, c -> new RecruitRenderer<>(c, "city_guard", 10));

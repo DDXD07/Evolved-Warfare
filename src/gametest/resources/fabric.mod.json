@@ -38,6 +38,7 @@
 			"com.evolvedwarfare.gametest.MusketReloadGameTests",
 			"com.evolvedwarfare.gametest.WorldLifecycleGameTests",
 			"com.evolvedwarfare.gametest.DoubleChestGameTests",
+			"com.evolvedwarfare.gametest.FullInventoryGameTests",
 			"com.evolvedwarfare.gametest.FoodRotGameTests",
 			"com.evolvedwarfare.gametest.EnchantingGameTests",
 			"com.evolvedwarfare.gametest.LegendaryGameTests",

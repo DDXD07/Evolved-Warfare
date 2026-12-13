@@ -255,6 +255,8 @@ public final class EwConfig {
 	// ------------------------------------------------------------------ inventario
 	/** Lo máximo que cabe en un hueco de lo que se apila (64 = como siempre; 100, 500, 1000 o 5000). */
 	public int stackLimit = 64;
+	/** Inventario completo (36 huecos, como en vanilla) en vez de los 5 huecos y la mochila. La mochila sigue valiendo (tecla B). */
+	public boolean fullInventory = false;
 	// ------------------------------------------------------------------ atlas
 	/** Lo que cuesta reclamar un chunk de territorio en el Atlas (Glory Coins). */
 	public int atlasClaimCost = 10;
@@ -395,6 +397,7 @@ public final class EwConfig {
 			new Option("dismemberment", "combat", 0, 1, 1),
 			new Option("dismembermentChance", "combat", 0.0, 5.0, 0.1),
 			new Option("stackLimit", "inventory", 64, 5000, 1),
+			new Option("fullInventory", "inventory", 0, 1, 1),
 			new Option("atlasClaimCost", "atlas", 0, 10000, 1),
 			new Option("atlasMaxChunks", "atlas", 1, 10000, 1));
 
@@ -522,6 +525,9 @@ public final class EwConfig {
 			}
 		} catch (IllegalAccessException e) {
 			throw new IllegalStateException(e);
+		}
+		if (option.key().equals("fullInventory")) {
+			com.evolvedwarfare.inventory.StackLimit.changed(stackLimit);
 		}
 	}
 
