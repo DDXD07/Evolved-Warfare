@@ -2,11 +2,9 @@ package com.evolvedwarfare.gametest;
 
 import com.evolvedwarfare.inventory.StackLimit;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
-import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.block.ChestBlock;
 import net.minecraft.block.entity.ChestBlockEntity;
-import net.minecraft.block.enums.ChestType;
 import net.minecraft.inventory.Inventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
@@ -41,13 +39,23 @@ public class DoubleChestGameTests implements FabricGameTest {
 		StackLimit.changed(limit);
 		try {
 			BlockPos a = new BlockPos(1, 1, 1), b = new BlockPos(2, 1, 1);
-			// como lo pone un jugador: el segundo se junta con el primero
-			ctx.setBlockState(a, Blocks.CHEST.getDefaultState().with(ChestBlock.FACING, Direction.NORTH));
-			BlockState placed = Blocks.CHEST.getDefaultState().with(ChestBlock.FACING, Direction.NORTH);
-			ctx.setBlockState(b, placed);
-			// lo que haría al colocarlo de verdad: mirar al vecino
-			ctx.setBlockState(a, ctx.getBlockState(a).with(ChestBlock.CHEST_TYPE, ChestType.RIGHT));
-			ctx.setBlockState(b, ctx.getBlockState(b).with(ChestBlock.CHEST_TYPE, ChestType.LEFT));
+			for (int x = 0; x < 4; x++) {
+				for (int z = 0; z < 4; z++) {
+					ctx.setBlockState(x, 0, z, Blocks.STONE);
+				}
+			}
+			// como lo pone un jugador: con el cofre en la mano, clic en el suelo, uno al lado del otro (mirando al norte)
+			ServerPlayerEntity placer = (ServerPlayerEntity) ctx.createMockCreativeServerPlayerInWorld();
+			placer.changeGameMode(GameMode.SURVIVAL);
+			for (BlockPos p : new BlockPos[] {a, b}) {
+				BlockPos abs = ctx.getAbsolutePos(p);
+				placer.refreshPositionAndAngles(abs.getX() + 0.5, abs.getY(), abs.getZ() + 2.5, 180.0F, 30.0F);
+				placer.setStackInHand(net.minecraft.util.Hand.MAIN_HAND, new ItemStack(Items.CHEST));
+				net.minecraft.util.hit.BlockHitResult hit = new net.minecraft.util.hit.BlockHitResult(
+						net.minecraft.util.math.Vec3d.ofCenter(abs.down()).add(0, 0.5, 0), Direction.UP, abs.down(), false);
+				placer.interactionManager.interactBlock(placer, ctx.getWorld(), placer.getMainHandStack(), net.minecraft.util.Hand.MAIN_HAND, hit);
+			}
+			LOG.info("[EW-GAMETEST] cofres puestos: {} / {}", ctx.getBlockState(a), ctx.getBlockState(b));
 			BlockPos absA = ctx.getAbsolutePos(a);
 			Inventory inv = ChestBlock.getInventory((ChestBlock) Blocks.CHEST, ctx.getBlockState(a), ctx.getWorld(), absA, true);
 			if (inv == null || inv.size() != 54) {
